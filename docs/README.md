@@ -1,6 +1,6 @@
 # EduSmart Academy
 
-**Gate 7 approved.** The [frontend team guide](../README.md) covers the first implementation milestone and review checks.
+**Start implementation** · [Web roadmap](FRONTEND_ROADMAP.md) · [Flutter roadmap](FLUTTER_ROADMAP.md) · [Shared handoff](../README.md)
 
 [Screen index](handoff/TRACEABILITY.md) · [Public site designs](figma/public/EduSmart-Review.pdf) · [Portal designs](figma/portals/EduSmart-Gate-5.pdf) · [Image assets](figma/homepage/assets/)
 

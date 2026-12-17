@@ -1,6 +1,8 @@
 # EduSmart | Delivery roadmap
 
-Read [progress](DESIGN_PROGRESS.md) and [design decisions](DESIGN_DECISIONS.md) before resuming. The owner approved Gate 7. The [team handoff](../README.md) points to the original designs and images for Phase 23.1.
+[Web implementation plan](FRONTEND_ROADMAP.md) · [Flutter implementation plan](FLUTTER_ROADMAP.md)
+
+Read [progress](DESIGN_PROGRESS.md) and [design decisions](DESIGN_DECISIONS.md) before resuming. Gate 7 covers the web build starting at Phase 23.1. The Flutter plan adapts the existing phone references in a separate workstream.
 
 [ ] Not Started · [~] In Progress · [x] Completed · [!] Blocked · [R] Waiting for Review · [L] Locked
 

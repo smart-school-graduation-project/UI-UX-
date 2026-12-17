@@ -1,6 +1,6 @@
 # EduSmart Academy
 
-A design-first graduation project connecting one school’s public website, four role workspaces and an educational assistant. A later mobile application is a separate scope. The owner approved [Gate 7](handoff/READINESS.md). The [frontend handoff](../README.md) includes the approved references and a local walkthrough. Application development starts with Phase 23.1.
+A design-first graduation project connecting a public school website, four role workspaces and an educational assistant. The owner approved the [web build](handoff/READINESS.md) at Gate 7. The [web roadmap](FRONTEND_ROADMAP.md) starts with Phase 23.1. The [Flutter roadmap](FLUTTER_ROADMAP.md) proposes a separate mobile build using existing bilingual design references. Both teams share the [design files and assets](../README.md).
 
 ## Outcomes to test
 

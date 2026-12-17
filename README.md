@@ -1,14 +1,17 @@
 <img src="docs/branding/graduation-cap/EduSmart-Academy.svg" width="250" alt="EduSmart Academy">
 
-# EduSmart Academy · Frontend handoff
-
-**Start with the approved screen designs, images and component specifications.** This is a design handoff. The React application has not been scaffolded. No installation is needed to inspect the files.
+# EduSmart Academy · Web & Flutter
 
 ## ابدأ من هنا
 
-ابدأ من [فهرس الشاشات](docs/handoff/TRACEABILITY.md). اختار رقم الصفحة وافتح ملف SVG المرتبط بيها. لو عايز تشوف الصفحات بالترتيب، افتح [تصميم الموقع وتسجيل الدخول](docs/figma/public/EduSmart-Review.pdf) أو [تصميم لوحات التحكم](docs/figma/portals/EduSmart-Gate-5.pdf).
+اختار خطة فريقك. كل ملف فيه أوامر التأسيس، أول طلب دمج، المهام بالترتيب، روابط التصميم واختبارات القبول. المستودع الحالي فيه ملفات التصميم والتوثيق فقط.
 
-أول مهمة هي [الصفحة الرئيسية PUB-01](docs/figma/public/01-Home.svg). استخدم [صور المشروع](docs/figma/homepage/assets/) و[الشعار المعتمد](docs/branding/graduation-cap/EduSmart-Academy.svg) لبناء المكونات. راجع [التصميم العربي للموبايل](docs/figma/gate6/EduSmart-360.pdf) و[قواعد التنفيذ](docs/handoff/DEVELOPER_HANDOFF.md) قبل تسليم الصفحة.
+| الفريق | خطة التنفيذ | أول تسليم |
+| --- | --- | --- |
+| React + TypeScript | [خطة الفرونت إند للويب](docs/FRONTEND_ROADMAP.md) | [الرئيسية](docs/figma/public/01-Home.svg) على `/en` و`/ar` مع قائمة متجاوبة |
+| Flutter + Dart | [خطة تطبيق الموبايل](docs/FLUTTER_ROADMAP.md) | [الرئيسية والقائمة](docs/figma/gate6/EduSmart-390.pdf) ص 1 و2 و56 و57، وتبديل اللغة والرجوع |
+
+يقدر الفريقان يشتغلوا بالتوازي. المقترح إن الويب يكون في `web/` والتطبيق في `mobile/`. استخدموا معرّفات [خريطة الشاشات](docs/handoff/TRACEABILITY.md) نفسها في المهام وطلبات الدمج. ابدأوا ببيانات وهمية واتفقوا على حالات النجاح والفشل لكل مسار مشترك.
 
 ## Review the design
 
@@ -23,13 +26,11 @@
 
 Open large files from a local checkout. Each desktop SVG is a full screen reference. Build the interface with semantic components and use individual assets from the [manifest](docs/handoff/ASSET_MANIFEST.csv). The [responsive SVG archive](docs/figma/gate6/Screen-sources.zip) is organized by width and language. For example, open `360/AR-home.svg` for the Arabic home page.
 
-## First implementation milestone
+## Scope by platform
 
-The approved stack is **React, TypeScript and Vite** with a client router. Package versions, optional libraries, hosting and backend technology are open decisions. See the [architecture](docs/handoff/FRONTEND_ARCHITECTURE.md).
+The approved web stack is **React, TypeScript and Vite** with a client router. Package versions, optional libraries, hosting and backend technology are open decisions. See the [architecture](docs/handoff/FRONTEND_ARCHITECTURE.md).
 
-1. **Build the shared layout and home page.** Start with [design tokens](docs/design-system/Tokens.json), [typography](docs/branding/TYPOGRAPHY.md) and [components](docs/design-system/COMPONENT_LIBRARY.md). Compare `/en` with the [1440 px home](docs/figma/public/01-Home.svg) and `/ar` with page 1 of the [360 px Arabic example](docs/figma/gate6/EduSmart-360.pdf).
-2. **Complete the 19 public destinations.** Include the full admission form, tracking, role selection, password recovery and error states. Use the [handoff](docs/handoff/DEVELOPER_HANDOFF.md) for field rules.
-3. **Continue with the 69 workspace destinations.** Cover administration, teacher, student, parent and the study assistant with fictional records. API integration follows in [Phase 24](docs/ROADMAP.md).
+The [web roadmap](docs/FRONTEND_ROADMAP.md) covers 19 public and 69 workspace destinations. The [Flutter roadmap](docs/FLUTTER_ROADMAP.md) starts with 23 destinations that have phone references. It lists the remaining 65 separately for mobile scope and layout review.
 
 ### Review each change
 

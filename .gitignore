@@ -1,0 +1,32 @@
+# Local IDE and OS files
+/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.pem
+*.key
+*.pfx
+
+# Frontend dependencies, caches and test output
+node_modules/
+dist/
+coverage/
+.vite/
+.cache/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Keep the separate walkthrough out of the design handoff
+/docs/figma/preview/

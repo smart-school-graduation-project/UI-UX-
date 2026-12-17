@@ -1,0 +1,17 @@
+* text=auto
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+
+# Preserve the original bytes of exported artwork.
+*.svg -text whitespace=cr-at-eol
+*.pdf binary
+*.fig binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+docs/figma/**/*.svg linguist-generated=true -diff

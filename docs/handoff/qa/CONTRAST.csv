@@ -1,0 +1,57 @@
+﻿Set,Foreground,Background,Ratio,Text runs,Example,Sample text
+Portals,#FFFFFF,#7041E6,5.853,144,A01,Add student
+Bilingual,#FFFFFF,#7041E6,5.853,480,360/EN-home,Apply now
+Portals,#954C00,#FFFAEA,6.074,46,A01,Follow up
+Portals,#655E78,#FFFFFF,6.13,886,A01,ADMINISTRATION
+Portals,#006B50,#EDFCF6,6.168,183,A01,Assign
+Portals,#B31136,#FFF2F4,6.314,40,A10,Overdue
+Portals,#954C00,#FFFFFF,6.341,7,A01,8 ready for review
+Bilingual,#954C00,#FFFFFF,6.341,48,360/EN-compare,Check both records first.
+Portals,#5D30CB,#EDE8FF,6.394,91,A01,Overview
+Portals,#006B50,#FFFFFF,6.524,12,A01,"1,173 present"
+Bilingual,#006B50,#FFFFFF,6.524,12,360/EN-receipt,November only.
+Portals,#B31136,#FFFFFF,6.885,7,A01,36 family accounts
+Portals,#FFFFFF,#B31136,6.885,4,S09,Retry upload
+Bilingual,#B31136,#FFFFFF,6.885,36,360/EN-invalid,Required for transfers.
+Portals,#514961,#EDE8FF,7.105,2,S01,Review fractions with examples from
+Portals,#174BA8,#F0F6FF,7.411,23,A12,Grades 10 – 12
+Portals,#5D30CB,#FFFFFF,7.635,20,S01,Study assistant
+Bilingual,#5D30CB,#FFFFFF,7.635,24,1280/EN-academics,Academics
+Portals,#514961,#F5F3FA,7.709,166,A01,"Thursday, 17 December 2026    /    All stages"
+Bilingual,#514961,#F5F3FA,7.709,228,360/EN-admin,Grade 5   /   5A
+Portals,#514961,#F5F3FF,7.735,266,A02,Applicant
+Bilingual,#514961,#F5F3FF,7.735,24,360/EN-home,"Discover a school where creativity,"
+Portals,#514961,#FFF2F4,7.78,21,A17,Studio
+Portals,#514961,#F0F6FF,7.809,20,A17,Room 9
+Portals,#514961,#EDFCF6,8.021,20,A17,Lab 2
+Portals,#174BA8,#FFFFFF,8.051,2,A23,Published results
+Portals,#514961,#FFFAEA,8.125,21,A17,Room 3
+Portals,#514961,#FFFFFF,8.483,2026,A01,People
+Bilingual,#514961,#FFFFFF,8.483,3100,360/EN-home,See how students learn by doing.
+Portals,#49229F,#EDE8FF,8.738,12,X07,A
+Bilingual,#49229F,#EDE8FF,8.738,230,360/EN-home,Contact us
+Bilingual,#49229F,#F5F3FA,9.481,420,360/EN-adminNav,Administrator
+Portals,#49229F,#F5F3FF,9.513,118,A01,Review
+Bilingual,#49229F,#F5F3FF,9.513,622,360/EN-home,Explore school
+Portals,#49229F,#FFFFFF,10.434,381,A01,18 new this term
+Bilingual,#49229F,#FFFFFF,10.434,2046,360/EN-home,العربية
+Portals,#FFCC55,#211044,11.471,5,A01,Open fee ledger
+Portals,#211044,#FFCC55,11.471,4,T01,Take attendance
+Bilingual,#211044,#FFCC55,11.471,60,360/EN-admin,Review
+Portals,#DCD1FF,#211044,11.951,1,A01,"EGP 221,400 received"
+Bilingual,#DCD1FF,#211044,11.951,60,360/EN-admin,8 applications ready
+Portals,#211044,#EDE8FF,14.389,53,A01,MA
+Portals,#211044,#FFE7DA,14.477,39,A01,YA
+Portals,#211044,#D5F7EA,14.99,41,A01,ST
+Portals,#211044,#FFF1C2,15.229,31,A02,LE
+Portals,#211044,#F5F3FA,15.613,103,A01,School overview
+Bilingual,#211044,#F5F3FA,15.613,348,360/EN-adminNav,Quick actions
+Portals,#211044,#F5F3FF,15.665,13,X02,Equivalent fractions
+Bilingual,#211044,#F5F3FF,15.665,324,360/EN-home,Where curious minds
+Portals,#211044,#FFF2F4,15.757,2,P02,Overdue fees for Adam
+Portals,#211044,#EDFCF6,16.245,1,X08,6/8
+Portals,#211044,#FFFAEA,16.457,1,P01,Payment pending for Nour
+Portals,#211044,#FFFFFF,17.181,1284,A01,2026 / 27
+Portals,#FFFFFF,#211044,17.181,15,A01,Term fee collection
+Bilingual,#FFFFFF,#211044,17.181,120,360/EN-home,Academic stages
+Bilingual,#211044,#FFFFFF,17.181,3062,360/EN-home,Life at EduSmart

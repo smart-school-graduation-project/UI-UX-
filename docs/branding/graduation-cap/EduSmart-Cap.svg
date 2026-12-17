@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="EduSmart-Cap" width="1016" height="624" viewBox="0 0 1016 624">
+<g id="Graduation-cap" transform="translate(0 0) scale(1.0000000)"><path id="Crown" fill="#5D30CB" d="M187 319H237V461C237 520 342 563 504 563C666 563 771 520 771 461V319H821V461C821 561 692 613 504 613C316 613 187 561 187 461Z"/>
+<path id="Tassel-cord" fill="#5D30CB" d="M935 242H985V480H935Z"/>
+<circle id="Tassel-end" fill="#5D30CB" cx="960" cy="484" r="53"/>
+<path id="Mortarboard" fill="#5D30CB" fill-rule="evenodd" d="M437 22Q504 -6 571 22L964 184C1019 206 1019 254 964 276L571 439Q504 467 437 439L44 276C-11 254 -11 206 44 184ZM457 69Q504 50 551 69L935 225Q948 230 935 236L551 392Q504 411 457 392L73 236Q60 230 73 225Z"/></g>
+</svg>

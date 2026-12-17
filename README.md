@@ -2,16 +2,16 @@
 
 # EduSmart Academy · Web & Flutter
 
-## ابدأ من هنا
+## Start here
 
-اختار خطة فريقك. كل ملف فيه أوامر التأسيس، أول طلب دمج، المهام بالترتيب، روابط التصميم واختبارات القبول. المستودع الحالي فيه ملفات التصميم والتوثيق فقط.
+Choose your team's roadmap for setup commands, the first pull request, task order, design references and acceptance tests. This repository currently contains design files and documentation only.
 
-| الفريق | خطة التنفيذ | أول تسليم |
+| Team | Implementation roadmap | First deliverable |
 | --- | --- | --- |
-| React + TypeScript | [خطة الفرونت إند للويب](docs/FRONTEND_ROADMAP.md) | [الرئيسية](docs/figma/public/01-Home.svg) على `/en` و`/ar` مع قائمة متجاوبة |
-| Flutter + Dart | [خطة تطبيق الموبايل](docs/FLUTTER_ROADMAP.md) | [الرئيسية والقائمة](docs/figma/gate6/EduSmart-390.pdf) ص 1 و2 و56 و57، وتبديل اللغة والرجوع |
+| React + TypeScript | [Web frontend roadmap](docs/FRONTEND_ROADMAP.md) | [Home page](docs/figma/public/01-Home.svg) at `/en` and `/ar` with a responsive menu |
+| Flutter + Dart | [Mobile app roadmap](docs/FLUTTER_ROADMAP.md) | [Home screen and menu](docs/figma/gate6/EduSmart-390.pdf) on pages 1–2 and 56–57, with language switching and back navigation |
 
-يقدر الفريقان يشتغلوا بالتوازي. المقترح إن الويب يكون في `web/` والتطبيق في `mobile/`. استخدموا معرّفات [خريطة الشاشات](docs/handoff/TRACEABILITY.md) نفسها في المهام وطلبات الدمج. ابدأوا ببيانات وهمية واتفقوا على حالات النجاح والفشل لكل مسار مشترك.
+Both teams can work in parallel. We recommend `web/` for the website and `mobile/` for the app. Use the same [route IDs](docs/handoff/TRACEABILITY.md) in issues and pull requests. Start with fictional data and agree on success and failure scenarios for each shared workflow.
 
 ## Review the design
 

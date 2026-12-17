@@ -1,16 +1,16 @@
-# EduSmart Academy | خطة تنفيذ Flutter
+# EduSmart Academy | Flutter implementation roadmap
 
-**أول طلب دمج** يفتح الشاشة الرئيسية على هاتف، يعرض القائمة، يغيّر اللغة ويحافظ على الشاشة الحالية. ابدأ من [تصميم 390](figma/gate6/EduSmart-390.pdf) ص 1 و2 بالعربي وص 56 و57 بالإنجليزي. قارِن النتيجة بـ[تصميم 360](figma/gate6/EduSmart-360.pdf).
+**First pull request** — Open the home screen on a phone, display the menu and switch languages without leaving the current screen. Start with the [390 px design](figma/gate6/EduSmart-390.pdf), pages 1–2 in Arabic and 56–57 in English. Compare the result with the [360 px design](figma/gate6/EduSmart-360.pdf).
 
-هذه خطة مقترحة لتطبيق Flutter استنادًا إلى تصميمات الويب المتجاوبة. التصميمات الحالية تغطي **23 وجهة و55 حالة لكل لغة** بأمثلة موبايل. استخدمها لتنفيذ أول نسخة ببيانات وهمية. باقي الوجهات لها مرجع كمبيوتر فقط. تفاصيل سلوك التطبيق الأصلي ونطاق الإصدار الأول مفتوحة لاتفاق الفريق.
+This proposed Flutter roadmap adapts the responsive web designs. The phone examples cover **23 destinations and 55 states per language**. Use them to build the first version with fictional data. The remaining destinations have desktop references only. The team still needs to agree on native app behavior and the scope of the first release.
 
-[مرجع التابلت 768](figma/gate6/EduSmart-768.pdf) · [ملفات Figma حسب المقاس](figma/gate6/README.md) · [أرشيف SVG](figma/gate6/Screen-sources.zip) · [خريطة التفاعلات](figma/gate6/Interaction-map.csv) · [خطة الويب](FRONTEND_ROADMAP.md)
+[768 px tablet reference](figma/gate6/EduSmart-768.pdf) · [Figma files by width](figma/gate6/README.md) · [SVG archive](figma/gate6/Screen-sources.zip) · [Interaction map](figma/gate6/Interaction-map.csv) · [Web roadmap](FRONTEND_ROADMAP.md)
 
-## M0 | تجهيز بيئة التطوير
+## M0 | Development environment
 
-نقترح مجلد `mobile/` للتطبيق، بجانب مجلد `web/` للويب. كلا الفريقين يقدر يبدأ من ملفات التصميم بدون انتظار كود الفريق الآخر. جهّز Flutter SDK ومحاكيًا أو جهازًا فعليًا، وراجع [مرجع أوامر Flutter](https://docs.flutter.dev/reference/flutter-cli).
+We recommend keeping the app in `mobile/` alongside the website in `web/`. Both teams can start from the design files independently. Set up the Flutter SDK and an emulator or physical device. See the [Flutter CLI reference](https://docs.flutter.dev/reference/flutter-cli).
 
-**أول مطوّر فقط** ينفّذ التأسيس من جذر نسخة Git إذا لم يكن `mobile/` موجودًا. الأوامر تفترض استهداف Android وiOS.
+**One developer handles initial setup.** Run these commands from the repository root only if `mobile/` does not exist. The commands assume Android and iOS targets.
 
 ```sh
 git switch -c mobile/pub-01-home
@@ -22,25 +22,25 @@ flutter pub get
 flutter run
 ```
 
-بعد دمج التأسيس ابدأ من `cd mobile` ثم `flutter pub get` و`flutter run`. ضمّن `pubspec.lock` للتطبيق وسجّل إصدار Flutter وDart وطريقة اختيار الجهاز في `mobile/README.md`. اختبر Android على جهاز الفريق المتاح، وخصّص جهاز macOS مع Xcode لاختبار iOS. لا ترفع مفاتيح التوقيع أو شهادات التوزيع.
+After the setup pull request merges, run `cd mobile`, then `flutter pub get` and `flutter run`. Commit the app's `pubspec.lock`. Document Flutter and Dart versions and device selection in `mobile/README.md`. Use an available Android device or emulator and a Mac with Xcode for iOS testing. Keep signing keys and distribution certificates out of Git.
 
-- [ ] اقترحوا تقسيم `lib/app/` للتوجيه واللغة، و`lib/ui/` للسمة والمكونات، و`lib/features/` للوظائف، و`lib/data/` للبيانات الوهمية ومصادرها. اتفقوا على طريقة إدارة الحالة قبل توزيع الوحدات. احتفظوا بحالة الطلب أو الواجب خارج عمر الشاشة التي تعرضها.
-- [ ] حوّلوا [قيم التصميم](design-system/Tokens.json) إلى `ThemeData` وأنماط مشتركة. طابقوا الخلفية `#F5F3FF` والنص `#170D30` والإجراء الرئيسي `#7041E6` وحدود الحقول المصححة `#827A96`. راجعوا [المكونات](design-system/COMPONENT_LIBRARY.md) للحالات العادية والتحميل والتعطيل والخطأ.
-- [ ] جهّزوا ملفات ترجمة ARB للعربي والإنجليزي، وسجّلوا الأصول المستخدمة فقط في `pubspec.yaml`. استخدموا [الشعار](branding/graduation-cap/EduSmart-Academy.svg) و[الصور الأصلية](figma/homepage/assets/) مع دعم عرض SVG. ملفات [الخطوط](branding/TYPOGRAPHY.md) تحتاج توفير النسخ المرخّصة وإرفاق إشعاراتها. استخدموا Alexandria للعربية وFraunces للعناوين الإنجليزية وPlus Jakarta Sans لباقي الواجهة الإنجليزية.
-- [ ] ابنوا Widgets قابلة للتمرير والقراءة والتفاعل. احتفظوا بلوحات SVG وPDF الكاملة داخل التوثيق للمقارنة، وحمّلوا التطبيق بالأصول الفردية فقط.
+- [ ] Consider using `lib/app/` for routing and localization, `lib/ui/` for theming and components, `lib/features/` for user workflows and `lib/data/` for fixtures and data sources. Agree on state management before assigning modules. Keep application and assignment drafts alive when their screens close.
+- [ ] Map the [design tokens](design-system/Tokens.json) to `ThemeData` and shared styles. Match the background `#F5F3FF`, text `#170D30`, primary action `#7041E6` and corrected field border `#827A96`. Review the [component library](design-system/COMPONENT_LIBRARY.md) for default, loading, disabled and error states.
+- [ ] Prepare Arabic and English ARB localization files. Register only the assets in use in `pubspec.yaml`. Add SVG support for the [logo](branding/graduation-cap/EduSmart-Academy.svg) and use the [original images](figma/homepage/assets/). Obtain licensed [font files](branding/TYPOGRAPHY.md) and include their notices. Use Alexandria for Arabic, Fraunces for English headings and Plus Jakarta Sans for the rest of the English interface.
+- [ ] Build scrollable, accessible and interactive widgets. Keep full SVG and PDF boards in the documentation for comparison. Bundle only individual assets with the app.
 
-## M1 | أول شاشة واختبار قابل للتكرار
+## M1 | First screen and repeatable test
 
-1. فكّوا [أرشيف الشاشات](figma/gate6/Screen-sources.zip) خارج مجلد التطبيق. افتحوا `390/AR-home.svg` و`390/AR-menu.svg` ونظيريهما `390/EN-home.svg` و`390/EN-menu.svg`. اختاروا نفس المسارات داخل `360/` و`768/` عند اختبار المقاسات الأخرى.
-2. نفّذوا الرأس والشعار وزر اللغة والقائمة ومحتوى الرئيسية وبطاقاتها. ابدأوا بهامش 20 وفاصل 16 وأربعة أعمدة في الهاتف. انتقلوا إلى 8 أعمدة وهامش 32 في التابلت. اعتبروا القيم وحدات منطقية كنقطة بداية، واضبطوا التخطيط حسب المساحة المتاحة باستخدام `SafeArea` و`LayoutBuilder`.
-3. فلتروا [Interaction-map.csv](figma/gate6/Interaction-map.csv) على `Width=390` و`Frame=AR-home`. طبّقوا الانتقالات بحسب `Target`. صمّموا مناطق اللمس من حجم الزر الفعلي. الإحداثيات في الملف تخص لوحة التصميم.
-4. اختبروا التسلسل `AR-home → AR-menu → EN-menu → EN-home` بزر الرجوع، ثم أعيدوا فتح القائمة. افحصوا اتجاه القراءة وحالة القائمة بعد تغيير اللغة. أرفقوا صورًا عند 360 و390، واختبار Widget يثبت الرجوع للرئيسية، وسجّلوا الروابط المؤجلة إلى M2.
+1. Extract the [screen archive](figma/gate6/Screen-sources.zip) outside the app directory. Open `390/AR-home.svg`, `390/AR-menu.svg` and their English equivalents, `390/EN-home.svg` and `390/EN-menu.svg`. Use the same filenames under `360/` and `768/` to test other widths.
+2. Build the header, logo, language switch, menu, home content and cards. Start with 20-unit margins, 16-unit gutters and four columns on phones. Switch to eight columns and 32-unit margins on tablets. Treat the values as logical pixels and adapt to available space with `SafeArea` and `LayoutBuilder`.
+3. Filter [Interaction-map.csv](figma/gate6/Interaction-map.csv) by `Width=390` and `Frame=AR-home`. Use `Target` to identify each destination. Size touch targets around the rendered controls. The coordinates in the file refer to the design board.
+4. Test `AR-home → AR-menu → EN-menu → EN-home` using Back for the last step, then reopen the menu. Verify the reading direction and menu state after switching languages. Attach screenshots at 360 and 390 px, a widget test for returning home and a list of links deferred to M2.
 
-## دليل الشاشات
+## Screen index
 
-الأرقام تخص صفحات [PDF الهاتف](figma/gate6/EduSmart-390.pdf) ونفسها في [360](figma/gate6/EduSmart-360.pdf) و[768](figma/gate6/EduSmart-768.pdf). اضغط على رقم الوجهة لفتح مرجع المحتوى الكامل. طابق اسم الحالة مع بادئة اللغة في الأرشيف. مثلًا حالة `guardian` في صف التقديم تقابل ص 10 بالعربي وص 65 بالإنجليزي.
+Page numbers match the [390 px phone PDF](figma/gate6/EduSmart-390.pdf) and the [360 px](figma/gate6/EduSmart-360.pdf) and [768 px](figma/gate6/EduSmart-768.pdf) editions. Select a route ID to open the desktop content reference. In the archive, prefix each state name with the language code. For example, the `guardian` state in the application flow appears on page 10 in Arabic and page 65 in English.
 
-| الخطوة | الوجهة ومرجع المحتوى | أسماء الحالات بالترتيب | صفحات AR | صفحات EN |
+| Step | Destination and content reference | States in page order | AR pages | EN pages |
 | --- | --- | --- | --- | --- |
 | M1 | [PUB-01 · Home](figma/public/01-Home.svg) | `home` · `menu` | 1–2 | 56–57 |
 | M2 | [PUB-03 · Academic Programs](figma/public/03-Academics.svg) | `academics` | 3 | 58 |
@@ -66,42 +66,42 @@ flutter run
 | M4 | [PAR-01 · Dashboard](figma/portals/boards/P01.svg) | `parent` · `adam` | 50–51 | 105–106 |
 | M4 | [PAR-03 · Fees & Payments](figma/portals/boards/P04.svg) | `pending` · `failed` · `payment` · `receipt` | 52–55 | 107–110 |
 
-## M2 | الاستكشاف والتقديم
+## M2 | Explore the school and apply
 
-- [ ] انتقل من الرئيسية إلى البرامج. من الفعاليات افتح معرض العلوم ثم نموذج التواصل، اعرض تأكيد الإرسال وارجع للرئيسية. جرّب الرجوع مع لوحة المفاتيح مفتوحة.
-- [ ] نفّذ المسار `apply → student → guardian → grade → documents`. استخدم [حقول الطلب الكامل](handoff/DEVELOPER_HANDOFF.md#admission-fields) وشاشة بعمود واحد. حافظ على المسودة وتحقّق من حقول التحويل عند تغيير نوع الالتحاق.
-- [ ] جرّب غياب شهادة التحويل ثم `invalid → ready → review → thanks`. اعرض المرجع مرة واحدة. افحص المتابعة من `track` بالبريد والمرجع دون جلسة دخول. اختبر بقاء البيانات عند تغيير اللغة وظهور الخطأ فوق لوحة المفاتيح.
+- [ ] Navigate from the home screen to academic programs. From events, open the science fair, send a contact inquiry, show confirmation and return home. Test Back with the keyboard open.
+- [ ] Implement `apply → student → guardian → grade → documents`. Use the [full application fields](handoff/DEVELOPER_HANDOFF.md#admission-fields) in a single column. Preserve the draft and revalidate transfer fields when the enrollment type changes.
+- [ ] Omit the transfer certificate and test `invalid → ready → review → thanks`. Display the reference once. From `track`, check the application status using an email address and reference without signing in. Verify that entries survive a language change and errors remain visible above the keyboard.
 
-## M3 | الدخول والتنقل
+## M3 | Sign-in and navigation
 
-- [ ] اربط كل دور بوجهته. اختبر `learnerLogin → denied → learner` بحساب وهمي بعد إعادة المحاولة. احتفظ بالمعرّف وامسح كلمة المرور. نفّذ `reset → email → login` لاستعادة الوصول.
-- [ ] افتح قائمة الدور من لوحته ثم استخدم الرجوع. عند تسجيل الخروج امسح سجل التنقل والسياق الخاص بالدور. تأكد أن الرجوع لا يعيد كشف شاشة حساب سابق.
-- [ ] ابنِ بطاقات للسجلات تعرض الاسم والمعرّف والحالة والإجراء. اعرض التحميل والفراغ والخطأ وإعادة المحاولة. بعدها يمكن توزيع مسارات M4 بالتوازي.
+- [ ] Route each role to its workspace. Test `learnerLogin → denied → learner` by retrying with a fictional account. Keep the identifier and clear the password after rejection. Implement `reset → email → login` for account recovery.
+- [ ] Open the role menu from its dashboard and use Back. Clear navigation history and role context on sign-out. Verify that Back cannot reveal a previous account's screen.
+- [ ] Build record cards showing the name, ID, status and action. Handle loading, empty results, errors and retries. The team can then split the M4 workflows across developers.
 
-## M4 | مسارات البوابات
+## M4 | Portal workflows
 
-- [ ] **الإدارة** — من `admin` قارن السجلين ثم راجع ولي الأمر والسعة وأكّد التسكين. تحقّق أن `roster` يعرض الطالب مرة واحدة. راجع [تفاصيل القبول](figma/portals/boards/A03.svg).
-- [ ] **المعلّم** — من `teacher` افتح `register` واعرض ملخص `recorded`. افصل الغياب عن التأخير. من `task` انشر الواجب وتحقق أن المسودة لا تظهر للطالب قبل النشر.
-- [ ] **الطالب** — جرّب `submit → offline → submitted` مع استعادة المحاولة نفسها بعد فشل الرفع وإظهار إيصال واحد. ارجع للمقرر دون فقد الملف المحدد.
-- [ ] **مساعد الدراسة** — من `chat` افتح `source` وارجع. اختبر `unsupported` عند غياب الدليل. جرّب `quiz → quizWrong → quiz → quizGood` وراجع ثبات الدرجات الرسمية.
-- [ ] **ولي الأمر** — من `parentNav` بدّل بين نور وآدم. راجع دفعة نور المعلّقة وإيصالها، ثم فشل دفعة آدم، ومراجعة الإعادة والإلغاء. تأكد من بقاء معرّف الطفل الصحيح وعدم تنفيذ أي دفع حقيقي.
+- [ ] **Administration** — From `admin`, compare both records, check guardian details and capacity, then confirm placement. Verify that `roster` lists the student once. Review the [admissions details](figma/portals/boards/A03.svg).
+- [ ] **Teacher** — From `teacher`, open `register` and display the `recorded` summary. Count absences and late arrivals separately. Publish an assignment from `task` and confirm that students cannot see the draft before publication.
+- [ ] **Student** — Test `submit → offline → submitted`. Resume the same attempt after an upload failure and show one receipt. Return to the course with the selected file intact.
+- [ ] **Study assistant** — From `chat`, open `source` and return. Test `unsupported` when the source lacks evidence. Follow `quiz → quizWrong → quiz → quizGood` and verify that official grades stay unchanged.
+- [ ] **Parent** — From `parentNav`, switch between Nour and Adam. Review Nour's pending payment and earlier receipt, then Adam's failed payment. Review the retry details and cancel. Verify the child ID throughout and keep all payments simulated.
 
-## M5 | توسيع نطاق الموبايل
+## M5 | Additional mobile destinations
 
-باقي **65 وجهة** موجودة في [فهرس التصميمات](handoff/TRACEABILITY.md). فلتر [ROUTES.csv](handoff/ROUTES.csv) على `Coverage = Desktop only`. الأعداد التالية قائمة مرشحة للتخطيط. حدّدوا الأولويات مع صاحب المشروع قبل اعتبارها ضمن الإصدار الأول.
+The [design index](handoff/TRACEABILITY.md) lists the remaining **65 destinations**. Filter [ROUTES.csv](handoff/ROUTES.csv) by `Coverage = Desktop only`. Treat these as candidates for mobile adaptation. Prioritize them with the project owner before including them in the first release.
 
-- [الموقع العام والدخول](handoff/TRACEABILITY.md#public) (8) — `PUB-02`، `PUB-04`، `PUB-05`، `PUB-06`، `PUB-14`، `PUB-16`، `PUB-18`، `PUB-19`.
-- [الإدارة](handoff/TRACEABILITY.md#admin) (22) — `ADM-03`، `ADM-04`، `ADM-05`، `ADM-07`، `ADM-08`، `ADM-09`، `ADM-10`، `ADM-11`، `ADM-12`، `ADM-13`، `ADM-14`، `ADM-15`، `ADM-16`، `ADM-17`، `ADM-18`، `ADM-19`، `ADM-20`، `ADM-21`، `ADM-22`، `ADM-23`، `ADM-24`، `ADM-25`.
-- [المعلم](handoff/TRACEABILITY.md#teacher) (12) — `TCH-02`، `TCH-03`، `TCH-06`، `TCH-07`، `TCH-08`، `TCH-09`، `TCH-10`، `TCH-11`، `TCH-12`، `TCH-13`، `TCH-14`، `TCH-15`.
-- [الطالب](handoff/TRACEABILITY.md#student) (12) — `STU-02`، `STU-03`، `STU-04`، `STU-06`، `STU-07`، `STU-08`، `STU-09`، `STU-11`، `STU-12`، `STU-13`، `STU-14`، `STU-15`.
-- [ولي الأمر](handoff/TRACEABILITY.md#parent) (11) — `PAR-04`، `PAR-05`، `PAR-06`، `PAR-07`، `PAR-08`، `PAR-09`، `PAR-10`، `PAR-11`، `PAR-12`، `PAR-13`، `PAR-14`.
+- [Public site and sign-in](handoff/TRACEABILITY.md#public) (8) — `PUB-02`, `PUB-04`, `PUB-05`, `PUB-06`, `PUB-14`, `PUB-16`, `PUB-18`, `PUB-19`.
+- [Administration](handoff/TRACEABILITY.md#admin) (22) — `ADM-03`, `ADM-04`, `ADM-05`, `ADM-07`, `ADM-08`, `ADM-09`, `ADM-10`, `ADM-11`, `ADM-12`, `ADM-13`, `ADM-14`, `ADM-15`, `ADM-16`, `ADM-17`, `ADM-18`, `ADM-19`, `ADM-20`, `ADM-21`, `ADM-22`, `ADM-23`, `ADM-24`, `ADM-25`.
+- [Teacher](handoff/TRACEABILITY.md#teacher) (12) — `TCH-02`, `TCH-03`, `TCH-06`, `TCH-07`, `TCH-08`, `TCH-09`, `TCH-10`, `TCH-11`, `TCH-12`, `TCH-13`, `TCH-14`, `TCH-15`.
+- [Student](handoff/TRACEABILITY.md#student) (12) — `STU-02`, `STU-03`, `STU-04`, `STU-06`, `STU-07`, `STU-08`, `STU-09`, `STU-11`, `STU-12`, `STU-13`, `STU-14`, `STU-15`.
+- [Parent](handoff/TRACEABILITY.md#parent) (11) — `PAR-04`, `PAR-05`, `PAR-06`, `PAR-07`, `PAR-08`, `PAR-09`, `PAR-10`, `PAR-11`, `PAR-12`, `PAR-13`, `PAR-14`.
 
-لكل وجهة مختارة، افتحوا اللوحات الكاملة واستخرجوا الحقول والإجراءات. حوّلوا الجدول إلى بطاقات وراجعوا التمرير والقائمة ومسار الرجوع. أرفقوا مقترح 360 بالعربي و390 بالإنجليزي، وسجّلوا أي قرار يخص التطبيق وحده. مثال مناسب للبداية هو [إكمال تعيين كلمة المرور](figma/public/14a-Reset.svg) بعد رسالة الاستعادة، مع [انتهاء صلاحية الرابط](figma/public/14c-Expired.svg).
+For each selected destination, open the full boards and list its fields and actions. Adapt tables to cards and review scrolling, menus and back navigation. Attach proposed layouts at 360 px in Arabic and 390 px in English. Record any mobile-specific decisions. A useful first example is [setting a new password](figma/public/14a-Reset.svg) after the recovery email, including the [expired link state](figma/public/14c-Expired.svg).
 
-## M6 | الاختبارات والتسليم
+## M6 | Testing and delivery
 
-- [ ] راجعوا [اتجاه النصوص](design-system/RTL_GUIDELINES.md) عند 360 و390 و768 مع تكبير الخط. استخدموا `EdgeInsetsDirectional` و`AlignmentDirectional` واعزلوا البريد و`ADM-2026-015` والمعادلات باتجاه LTR. اتركوا اتجاه الصور والشعار ثابتًا. افحصوا تسميات قارئ الشاشة ومناطق لمس 48 × 48 وحدة منطقية كهدف مقترح للهاتف.
-- [ ] اختبروا الرجوع وتبديل اللغة والخروج والعودة للتطبيق أثناء ملء النموذج وانقطاع الشبكة أثناء الإرسال. راجعوا أي عناصر مخفية أسفل لوحة المفاتيح. ميّزوا بين اختبار المحاكي والجهاز الفعلي.
-- [ ] شغّلوا `flutter analyze` و`flutter test` من مجلد التطبيق، وأضيفوا اختبارات تنقل للمسارات السابقة. أرفقوا مع كل طلب دمج رقم الوجهة والحالة والجهاز والمقاس واللغة وصورة المقارنة ونتائج الاختبار.
-- [ ] اتفقوا مع فريق الويب والـ Backend على معرّفات السجلات والصلاحيات وصيغ الأخطاء والرفع وحالات الانتظار. ابدأوا ببيانات وهمية واستبدلوها بخدمات بيئة الاختبار عند توافرها. لا تستخدموا بيانات شخصية حقيقية أو مفاتيح إنتاج.
-- [ ] سلّموا تعليمات تشغيل من نسخة جديدة، ونسخة تجريبية للمنصات المختبرة، وقائمة بالمشكلات والوجهات المؤجلة. راجعوا [قيود الصور والشعار](handoff/ASSET_MANIFEST.csv) قبل التوزيع العام.
+- [ ] Check [text direction](design-system/RTL_GUIDELINES.md) at 360, 390 and 768 px with larger text. Use `EdgeInsetsDirectional` and `AlignmentDirectional`. Isolate email addresses, `ADM-2026-015` and equations as left-to-right text. Preserve the orientation of photos and the logo. Check screen reader labels and aim for touch targets of 48 × 48 logical pixels on phones.
+- [ ] Test Back, language changes, leaving and returning to the app while filling out a form, and network loss during submission. Check whether the keyboard covers any controls. Report emulator and physical device results separately.
+- [ ] Run `flutter analyze` and `flutter test` from the app directory. Add navigation tests for the workflows above. Include the route ID, state, device, viewport, language, comparison screenshot and test results in each pull request.
+- [ ] Agree with the web and backend teams on record IDs, permissions, error formats, uploads and pending states. Start with fictional data and switch to test services when available. Keep real personal data and production keys out of the app.
+- [ ] Deliver instructions for a fresh checkout, a demo build for each tested platform, and a list of known issues and deferred destinations. Review [image and logo restrictions](handoff/ASSET_MANIFEST.csv) before public distribution.

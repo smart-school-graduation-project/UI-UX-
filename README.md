@@ -13,6 +13,22 @@ Choose your team's roadmap for setup commands, the first pull request, task orde
 
 Both teams can work in parallel. We recommend `web/` for the website and `mobile/` for the app. Use the same [route IDs](docs/handoff/TRACEABILITY.md) in issues and pull requests. Start with fictional data and agree on success and failure scenarios for each shared workflow.
 
+## Assign work to a coding agent
+
+Give the agent access to this checkout, including the design files. Each roadmap opens with a checkpoint and an ordered task list. [AGENTS.md](AGENTS.md) explains how to verify progress and leave a handoff. Choose one prompt for the first implementation assignment.
+
+**Web**
+
+> Read AGENTS.md and docs/FRONTEND_ROADMAP.md. Verify the checkpoint against the checkout. Implement the remaining W0 and W1 tasks in order. Test the bilingual home page and menu, update the checkpoint with evidence and the next task, then report the result.
+
+**Flutter**
+
+> Read AGENTS.md and docs/FLUTTER_ROADMAP.md. Verify the checkpoint against the checkout. Implement the remaining M0 and M1 tasks in order. Test the home screen, language switch and Back behavior, update the checkpoint with evidence and the next task, then report the result.
+
+**Resume either track**
+
+> Continue the assigned team's roadmap from its current checkpoint through the next unfinished milestone. Verify existing work before editing, follow dependencies and leave the next agent an updated checkpoint.
+
 ## Review the design
 
 | To do this | Open |

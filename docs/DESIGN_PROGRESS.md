@@ -1,8 +1,10 @@
-# EduSmart | Session checkpoint
+# EduSmart | Design handoff
 
-**17 December 2026 · Gate 7 approved · Phase 23.1 has not started**
+**17 December 2026 · Gate 7 approved · Phase 23.1 had not started at handoff**
 
-The [frontend handoff](../README.md) uses the [screen index](handoff/TRACEABILITY.md), [asset inventory](handoff/ASSET_MANIFEST.csv) and [component library](design-system/COMPONENT_LIBRARY.md). The repository contains documentation and design sources. No application dependencies have been installed here.
+This page records the design baseline. Read the [web checkpoint](FRONTEND_ROADMAP.md#current-checkpoint) or [Flutter checkpoint](FLUTTER_ROADMAP.md#current-checkpoint) for current implementation progress and the next task.
+
+The [frontend handoff](../README.md) uses the [screen index](handoff/TRACEABILITY.md), [asset inventory](handoff/ASSET_MANIFEST.csv) and [component library](design-system/COMPONENT_LIBRARY.md).
 
 ## Resume
 
